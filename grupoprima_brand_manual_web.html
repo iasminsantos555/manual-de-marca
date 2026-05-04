@@ -1,0 +1,859 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gp-blue: #003753;
+    --gp-green: #6BFE9C;
+    --gp-gray-cold: #E2E2E5;
+    --gp-gray-charcoal: #5C5F61;
+    --gp-white-cold: #F3F3F6;
+    --gp-blue-mid: #004d72;
+    --gp-green-dark: #2db86a;
+  }
+  body { background: transparent; font-family: 'Helvetica Neue', Arial, sans-serif; }
+
+  .manual { max-width: 860px; margin: 0 auto; color: var(--color-text-primary); }
+
+  /* NAV */
+  .nav { position: sticky; top: 0; background: var(--gp-blue); z-index: 100; padding: 0 2rem; display: flex; align-items: center; gap: 0; overflow-x: auto; }
+  .nav-logo { color: var(--gp-green); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 14px 1.5rem 14px 0; border-right: 0.5px solid rgba(107,254,156,0.25); margin-right: 1.5rem; white-space: nowrap; }
+  .nav a { color: rgba(255,255,255,0.6); font-size: 11px; text-decoration: none; padding: 14px 0.75rem; white-space: nowrap; transition: color 0.15s; cursor: pointer; }
+  .nav a:hover, .nav a.active { color: var(--gp-green); }
+
+  /* HERO */
+  .hero { background: var(--gp-blue); padding: 5rem 2.5rem 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; border: 1.5px solid rgba(107,254,156,0.12); }
+  .hero::after { content: ''; position: absolute; right: 40px; top: 40px; width: 180px; height: 180px; border-radius: 50%; border: 1px solid rgba(107,254,156,0.08); }
+  .hero-tag { display: inline-block; background: rgba(107,254,156,0.15); color: var(--gp-green); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 12px; border-radius: 2px; margin-bottom: 1.5rem; }
+  .hero h1 { color: #fff; font-size: 42px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+  .hero h1 span { color: var(--gp-green); }
+  .hero-sub { color: rgba(255,255,255,0.5); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 2rem; }
+  .hero-meta { display: flex; gap: 2rem; }
+  .hero-meta div { }
+  .hero-meta label { display: block; color: rgba(255,255,255,0.35); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+  .hero-meta span { color: rgba(255,255,255,0.75); font-size: 12px; }
+
+  /* SECTIONS */
+  .section { padding: 3.5rem 2.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .section:last-child { border-bottom: none; }
+  .section-tag { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gp-green-dark); font-weight: 600; margin-bottom: 0.5rem; }
+  .section h2 { font-size: 26px; font-weight: 700; color: var(--gp-blue); margin-bottom: 0.5rem; }
+  .section-dark h2 { color: #fff; }
+  .section-desc { font-size: 14px; color: var(--color-text-secondary); line-height: 1.65; margin-bottom: 2rem; max-width: 560px; }
+
+  .section-dark { background: var(--gp-blue); }
+  .section-dark .section-tag { color: var(--gp-green); }
+  .section-dark .section-desc { color: rgba(255,255,255,0.55); }
+
+  /* LOGO ZONE */
+  .logo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .logo-card { border: 0.5px solid var(--color-border-tertiary); border-radius: 10px; padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .logo-card.light { background: var(--gp-white-cold); }
+  .logo-card.dark { background: var(--gp-blue); }
+  .logo-card.green { background: var(--gp-green); }
+  .logo-card label { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.1em; }
+  .logo-card.dark label { color: rgba(255,255,255,0.4); }
+  .logo-card.green label { color: rgba(0,55,83,0.6); }
+
+  .logo-svg { display: flex; align-items: center; gap: 8px; }
+  .logo-icon { width: 32px; height: 32px; }
+  .logo-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .logo-sub { font-size: 7px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 400; }
+
+  /* PROTECTION ZONE */
+  .protection-demo { border: 2px dashed var(--gp-green-dark); border-radius: 8px; padding: 2rem; display: flex; align-items: center; justify-content: center; position: relative; margin: 1.5rem 0; max-width: 320px; }
+  .protection-demo::before { content: '← X →'; position: absolute; bottom: -22px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--color-text-secondary); white-space: nowrap; }
+  .protection-demo::after { content: 'Zona de proteção = X (altura da letra G)'; position: absolute; top: -20px; left: 0; font-size: 10px; color: var(--gp-green-dark); white-space: nowrap; }
+  .x-markers { position: absolute; inset: 6px; border: 0.5px dashed rgba(107,254,156,0.3); border-radius: 6px; pointer-events: none; }
+
+  /* WRONG USE */
+  .wrong-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .wrong-card { border: 0.5px solid var(--color-border-tertiary); border-radius: 10px; padding: 1.25rem; position: relative; }
+  .wrong-card::after { content: '✕'; position: absolute; top: 8px; right: 10px; color: #E24B4A; font-size: 16px; font-weight: 700; }
+  .wrong-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 10px; }
+  .wrong-logo { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+
+  /* COLORS */
+  .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .color-card { border-radius: 10px; overflow: hidden; border: 0.5px solid var(--color-border-tertiary); }
+  .color-swatch { height: 72px; }
+  .color-info { padding: 10px 12px; background: var(--color-background-primary); }
+  .color-name { font-size: 12px; font-weight: 600; color: var(--color-text-primary); }
+  .color-hex { font-size: 11px; color: var(--color-text-secondary); font-family: monospace; }
+  .color-use { font-size: 10px; color: var(--color-text-tertiary); margin-top: 3px; }
+
+  /* TYPOGRAPHY */
+  .type-scale { display: flex; flex-direction: column; gap: 1.5rem; }
+  .type-row { display: flex; align-items: baseline; gap: 1.5rem; padding-bottom: 1.5rem; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .type-row:last-child { border-bottom: none; }
+  .type-meta { min-width: 120px; }
+  .type-meta label { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+  .type-meta span { font-size: 10px; color: var(--color-text-tertiary); font-family: monospace; }
+  .type-sample { flex: 1; color: var(--color-text-primary); }
+
+  /* GRID */
+  .grid-demo { background: var(--gp-white-cold); border-radius: 10px; padding: 1.5rem; display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; min-height: 100px; margin-bottom: 1rem; }
+  .grid-col { background: rgba(107,254,156,0.18); border-radius: 3px; height: 60px; }
+  .grid-col.active { background: rgba(0,55,83,0.15); }
+  .spacing-demo { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin-top: 1rem; }
+  .sp-block { background: var(--gp-blue); border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 6px; }
+  .sp-label { font-size: 10px; color: rgba(255,255,255,0.7); }
+
+  /* VOICE */
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .voice-card { border-radius: 10px; padding: 1.25rem 1.5rem; border: 0.5px solid var(--color-border-tertiary); }
+  .voice-card.yes { border-color: rgba(107,254,156,0.4); background: rgba(107,254,156,0.04); }
+  .voice-card.no { border-color: rgba(226,75,74,0.3); background: rgba(226,75,74,0.04); }
+  .voice-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .voice-tag.y { color: var(--gp-green-dark); }
+  .voice-tag.n { color: #A32D2D; }
+  .voice-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; font-style: italic; }
+  .voice-attrs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .voice-attr { background: rgba(0,55,83,0.08); border-radius: 4px; padding: 5px 12px; font-size: 12px; color: var(--gp-blue); font-weight: 500; }
+
+  /* ICONS */
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 10px; }
+  .icon-item { background: var(--color-background-secondary); border-radius: 8px; padding: 1rem 0.5rem; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0.5px solid var(--color-border-tertiary); }
+  .icon-item svg { width: 22px; height: 22px; stroke: var(--gp-blue); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .icon-item span { font-size: 10px; color: var(--color-text-secondary); text-align: center; }
+
+  /* APPLICATIONS */
+  .app-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .app-card { border: 0.5px solid var(--color-border-tertiary); border-radius: 12px; overflow: hidden; }
+  .app-card-header { height: 120px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .app-card-body { padding: 1rem 1.25rem; background: var(--color-background-primary); }
+  .app-card-body h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .app-card-body p { font-size: 12px; color: var(--color-text-secondary); }
+
+  /* SOCIAL */
+  .social-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+  .social-item { border-radius: 10px; border: 0.5px solid var(--color-border-tertiary); padding: 1rem; }
+  .social-platform { font-size: 11px; font-weight: 600; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .social-formats { display: flex; flex-direction: column; gap: 4px; }
+  .social-format { font-size: 11px; color: var(--color-text-secondary); display: flex; justify-content: space-between; }
+  .social-format span { color: var(--color-text-tertiary); font-size: 10px; font-family: monospace; }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 10px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 8px; border: 0.5px solid var(--color-border-tertiary); background: var(--color-background-primary); }
+  .check-box { width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--gp-gray-charcoal); flex-shrink: 0; margin-top: 1px; }
+  .check-item.done .check-box { background: var(--gp-green-dark); border-color: var(--gp-green-dark); display: flex; align-items: center; justify-content: center; }
+  .check-item.done .check-box::after { content: '✓'; color: #fff; font-size: 11px; }
+  .check-text { font-size: 13px; color: var(--color-text-primary); }
+  .check-text span { font-size: 11px; color: var(--color-text-secondary); display: block; margin-top: 2px; }
+
+  /* FOOTER */
+  .footer { background: var(--gp-blue); padding: 2.5rem; text-align: center; }
+  .footer p { color: rgba(255,255,255,0.35); font-size: 12px; }
+  .footer strong { color: var(--gp-green); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    .voice-grid { grid-template-columns: 1fr; }
+    .hero-meta { gap: 1rem; flex-wrap: wrap; }
+    .section { padding: 2.5rem 1.25rem; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+  }
+</style>
+
+<div class="manual">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">GrupoPrima Logística</div>
+    <a href="#logo">Logo</a>
+    <a href="#cores">Cores</a>
+    <a href="#tipografia">Tipo</a>
+    <a href="#grid">Grid</a>
+    <a href="#voz">Tom de Voz</a>
+    <a href="#icones">Ícones</a>
+    <a href="#aplicacoes">Aplicações</a>
+    <a href="#social">Social</a>
+    <a href="#checklist">Checklist</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="topo">
+    <div class="hero-tag">Versão 01 — Abril 2026</div>
+    <h1>Manual de Marca<br><span>& Aplicação</span></h1>
+    <div class="hero-sub">Grupoprima Logística</div>
+    <div class="hero-meta">
+      <div><label>Versão</label><span>01 / 20.04.2026</span></div>
+      <div><label>Tipografia</label><span>Neue Plak</span></div>
+      <div><label>Cores principais</label><span>#003753 · #6BFE9C</span></div>
+    </div>
+  </div>
+
+  <!-- 01 LOGO -->
+  <section class="section" id="logo">
+    <div class="section-tag">01 — Identidade</div>
+    <h2>Logo e Variações</h2>
+    <p class="section-desc">O logotipo é o ativo mais importante da marca. Ele deve ser aplicado com consistência em todas as plataformas, respeitando as regras de uso definidas aqui.</p>
+
+    <div class="logo-grid">
+      <div class="logo-card light">
+        <div class="logo-svg">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="15" stroke="#003753" stroke-width="2"/>
+            <path d="M16 8 C10 8 8 12 8 16 C8 20 10 24 16 24 L16 20 C13 20 12 18 12 16 C12 14 13 12 16 12 Z" fill="#003753"/>
+            <circle cx="22" cy="16" r="4" fill="#6BFE9C"/>
+          </svg>
+          <div>
+            <div class="logo-name" style="color:#003753;">GRUPOPRIMA</div>
+            <div class="logo-sub" style="color:#5C5F61;">LOGÍSTICA</div>
+          </div>
+        </div>
+        <label>Versão principal — fundo claro</label>
+      </div>
+      <div class="logo-card dark">
+        <div class="logo-svg">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="15" stroke="#6BFE9C" stroke-width="2"/>
+            <path d="M16 8 C10 8 8 12 8 16 C8 20 10 24 16 24 L16 20 C13 20 12 18 12 16 C12 14 13 12 16 12 Z" fill="#fff"/>
+            <circle cx="22" cy="16" r="4" fill="#6BFE9C"/>
+          </svg>
+          <div>
+            <div class="logo-name" style="color:#fff;">GRUPOPRIMA</div>
+            <div class="logo-sub" style="color:rgba(255,255,255,0.5);">LOGÍSTICA</div>
+          </div>
+        </div>
+        <label>Versão invertida — fundo escuro</label>
+      </div>
+      <div class="logo-card green">
+        <div class="logo-svg">
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="15" stroke="#003753" stroke-width="2"/>
+            <path d="M16 8 C10 8 8 12 8 16 C8 20 10 24 16 24 L16 20 C13 20 12 18 12 16 C12 14 13 12 16 12 Z" fill="#003753"/>
+            <circle cx="22" cy="16" r="4" fill="#003753"/>
+          </svg>
+          <div>
+            <div class="logo-name" style="color:#003753;">GRUPOPRIMA</div>
+            <div class="logo-sub" style="color:rgba(0,55,83,0.6);">LOGÍSTICA</div>
+          </div>
+        </div>
+        <label>Versão verde — fundo verde vibrante</label>
+      </div>
+      <div class="logo-card light" style="gap:8px;">
+        <svg class="logo-icon" viewBox="0 0 32 32" fill="none" style="width:44px;height:44px;">
+          <circle cx="16" cy="16" r="15" stroke="#003753" stroke-width="2"/>
+          <path d="M16 8 C10 8 8 12 8 16 C8 20 10 24 16 24 L16 20 C13 20 12 18 12 16 C12 14 13 12 16 12 Z" fill="#003753"/>
+          <circle cx="22" cy="16" r="4" fill="#6BFE9C"/>
+        </svg>
+        <label>Versão símbolo — uso reduzido</label>
+      </div>
+    </div>
+
+    <!-- Zona de proteção -->
+    <div style="margin-top:2.5rem;">
+      <div class="section-tag" style="margin-bottom:0.5rem;">Zona de proteção</div>
+      <p class="section-desc" style="margin-bottom:1rem;">Nenhum elemento gráfico, texto ou borda deve invadir a zona de proteção do logo. A área mínima de respiro equivale à altura da letra "G" do símbolo (unidade X).</p>
+      <div class="protection-demo">
+        <div class="x-markers"></div>
+        <div class="logo-svg" style="gap:8px;">
+          <svg viewBox="0 0 32 32" fill="none" style="width:32px;height:32px;">
+            <circle cx="16" cy="16" r="15" stroke="#003753" stroke-width="2"/>
+            <path d="M16 8 C10 8 8 12 8 16 C8 20 10 24 16 24 L16 20 C13 20 12 18 12 16 C12 14 13 12 16 12 Z" fill="#003753"/>
+            <circle cx="22" cy="16" r="4" fill="#6BFE9C"/>
+          </svg>
+          <div>
+            <div class="logo-name" style="color:#003753;font-size:14px;">GRUPOPRIMA</div>
+            <div class="logo-sub" style="color:#5C5F61;">LOGÍSTICA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Usos incorretos -->
+    <div style="margin-top:3rem;">
+      <div class="section-tag" style="margin-bottom:0.5rem;">Usos incorretos</div>
+      <p class="section-desc" style="margin-bottom:1rem;">Estas aplicações nunca devem ocorrer. O logo não pode ser alterado, distorcido ou recolorido.</p>
+      <div class="wrong-grid">
+        <div class="wrong-card">
+          <div class="wrong-logo" style="color:#003753;transform:scaleX(1.5);transform-origin:left;display:inline-flex;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:18px;height:18px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+            <span>GRUPOPRIMA</span>
+          </div>
+          <div class="wrong-label">Não distorcer proporções</div>
+        </div>
+        <div class="wrong-card">
+          <div class="wrong-logo" style="color:#E24B4A;font-size:13px;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:18px;height:18px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#E24B4A" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#E24B4A"/><circle cx="14" cy="10" r="2.5" fill="#ffaaaa"/></svg>
+            <span>GRUPOPRIMA</span>
+          </div>
+          <div class="wrong-label">Não alterar a paleta de cores</div>
+        </div>
+        <div class="wrong-card">
+          <div style="background: url('data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\"><rect width=\"10\" height=\"10\" fill=\"%23ccc\"/><rect x=\"10\" y=\"10\" width=\"10\" height=\"10\" fill=\"%23ccc\"/></svg>') repeat; padding:6px; border-radius:4px;">
+            <div class="wrong-logo" style="color:#003753;font-size:11px;">
+              <svg viewBox="0 0 20 20" fill="none" style="width:14px;height:14px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+              <span>GRUPOPRIMA</span>
+            </div>
+          </div>
+          <div class="wrong-label">Não usar sobre fundos poluídos</div>
+        </div>
+        <div class="wrong-card">
+          <div class="wrong-logo" style="opacity:0.3;color:#003753;font-size:13px;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:18px;height:18px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+            <span>GRUPOPRIMA</span>
+          </div>
+          <div class="wrong-label">Não reduzir opacidade do logo</div>
+        </div>
+        <div class="wrong-card">
+          <div class="wrong-logo" style="color:#003753;font-size:11px;transform:rotate(-15deg);transform-origin:left;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:16px;height:16px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+            <span>GRUPOPRIMA</span>
+          </div>
+          <div class="wrong-label">Não rotacionar o logo</div>
+        </div>
+        <div class="wrong-card">
+          <div style="font-size:13px;color:#003753;">
+            <span style="font-weight:800;letter-spacing:-0.02em;">GRUPOPRIMA</span>
+            <div style="font-size:7px;letter-spacing:0.3em;color:#5C5F61;">LOGÍSTICA</div>
+          </div>
+          <div class="wrong-label">Não usar sem o símbolo "G"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tamanho mínimo -->
+    <div style="margin-top:2.5rem; padding:1.25rem 1.5rem; border-radius:10px; background:rgba(0,55,83,0.05); border:0.5px solid rgba(0,55,83,0.15);">
+      <div class="section-tag" style="margin-bottom:0.5rem;">Tamanho mínimo</div>
+      <div style="display:flex;gap:2rem;align-items:flex-end;flex-wrap:wrap;margin-top:0.75rem;">
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+          <div class="logo-svg" style="gap:5px;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:20px;height:20px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+            <div><div style="font-size:10px;font-weight:800;color:#003753;">GRUPOPRIMA</div><div style="font-size:5px;letter-spacing:0.3em;color:#5C5F61;">LOGÍSTICA</div></div>
+          </div>
+          <span style="font-size:11px;color:var(--color-text-secondary);">Digital — mín. 120px largura</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+          <div class="logo-svg" style="gap:5px;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:16px;height:16px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+            <div><div style="font-size:8px;font-weight:800;color:#003753;">GRUPOPRIMA</div><div style="font-size:4px;letter-spacing:0.25em;color:#5C5F61;">LOGÍSTICA</div></div>
+          </div>
+          <span style="font-size:11px;color:var(--color-text-secondary);">Impresso — mín. 30mm largura</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CORES -->
+  <section class="section" id="cores">
+    <div class="section-tag">02 — Identidade</div>
+    <h2>Paleta de Cores</h2>
+    <p class="section-desc">A paleta é construída sobre a tensão entre o Azul Profundo — autoridade e confiança — e o Verde Vibrante — agilidade e energia. As cores secundárias garantem equilíbrio e legibilidade.</p>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#003753;"></div>
+        <div class="color-info">
+          <div class="color-name">Azul Profundo</div>
+          <div class="color-hex">#003753</div>
+          <div class="color-use">Primária · Fundos · Cabeçalhos</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#6BFE9C;"></div>
+        <div class="color-info">
+          <div class="color-name">Verde Vibrante</div>
+          <div class="color-hex">#6BFE9C</div>
+          <div class="color-use">Destaque · CTAs · Ícones ativos</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#E2E2E5;"></div>
+        <div class="color-info">
+          <div class="color-name">Cinza Frio</div>
+          <div class="color-hex">#E2E2E5</div>
+          <div class="color-use">Divisores · Bordas · Neutro</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#5C5F61;"></div>
+        <div class="color-info">
+          <div class="color-name">Cinza Carvão</div>
+          <div class="color-hex">#5C5F61</div>
+          <div class="color-use">Textos longos · Subtítulos</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#F3F3F6;"></div>
+        <div class="color-info">
+          <div class="color-name">Branco Frio</div>
+          <div class="color-hex">#F3F3F6</div>
+          <div class="color-use">Fundos de página · Áreas de respiro</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#004d72;"></div>
+        <div class="color-info">
+          <div class="color-name">Azul Médio</div>
+          <div class="color-hex">#004D72</div>
+          <div class="color-use">Hover states · Gradações</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regras de uso -->
+    <div style="margin-top:2rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+      <div style="padding:1rem;background:var(--gp-blue);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:12px;color:rgba(255,255,255,0.7);text-align:center;line-height:1.5;">Azul + Branco<br><strong style="color:#fff;">Combinação primária</strong></span>
+      </div>
+      <div style="padding:1rem;background:var(--gp-blue);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:12px;color:var(--gp-green);text-align:center;line-height:1.5;">Azul + Verde<br><strong style="color:#fff;">CTA e destaques</strong></span>
+      </div>
+      <div style="padding:1rem;background:var(--gp-white-cold);border:0.5px solid var(--gp-gray-cold);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+        <span style="font-size:12px;color:#5C5F61;text-align:center;line-height:1.5;">Cinza + Branco<br><strong style="color:#003753;">Textos extensos</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 TIPOGRAFIA -->
+  <section class="section" id="tipografia">
+    <div class="section-tag">03 — Identidade</div>
+    <h2>Tipografia</h2>
+    <p class="section-desc">A família Neue Plak é moderna, neutra e altamente legível em ambientes de alta densidade de dados — ideal para logística e comunicação corporativa.</p>
+    <div class="type-scale">
+      <div class="type-row">
+        <div class="type-meta"><label>Display</label><span>Extra Black · 48–72px</span></div>
+        <div class="type-sample" style="font-size:36px;font-weight:900;color:var(--gp-blue);letter-spacing:-0.03em;line-height:1;">Logística Ágil</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><label>H1</label><span>Bold · 32–40px</span></div>
+        <div class="type-sample" style="font-size:28px;font-weight:700;letter-spacing:-0.02em;">Transporte Nacional</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><label>H2</label><span>Extended · 22–28px</span></div>
+        <div class="type-sample" style="font-size:20px;font-weight:600;letter-spacing:-0.01em;">Operações em tempo real</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><label>H3</label><span>Extended Light · 16–20px</span></div>
+        <div class="type-sample" style="font-size:16px;font-weight:400;letter-spacing:0.01em;">Rastreamento e eficiência</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><label>Body</label><span>Regular · 14–16px</span></div>
+        <div class="type-sample" style="font-size:14px;color:var(--gp-gray-charcoal);line-height:1.65;">A GrupoPrima Logística conecta sua empresa às melhores soluções de transporte do país, com agilidade, integridade e precisão em cada entrega.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta"><label>Caption</label><span>Thin Italic · 11–12px</span></div>
+        <div class="type-sample" style="font-size:12px;font-style:italic;color:var(--color-text-secondary);">*Dados sujeitos a atualização conforme operação vigente.</div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem 1.25rem;background:rgba(107,254,156,0.07);border:0.5px solid rgba(107,254,156,0.3);border-radius:8px;">
+      <div style="font-size:11px;font-weight:600;color:var(--gp-green-dark);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:4px;">Nota de licença</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);">Neue Plak é uma fonte licenciada. Certifique-se de que todos os usuários da marca possuam a licença correta antes de instalar ou usar.</div>
+    </div>
+  </section>
+
+  <!-- 04 GRID -->
+  <section class="section" id="grid">
+    <div class="section-tag">04 — Layout</div>
+    <h2>Grid e Espaçamento</h2>
+    <p class="section-desc">O grid de 12 colunas garante consistência em todas as aplicações digitais. Para impressos, utilize grid de 8 colunas com margem de 20mm.</p>
+    <div class="grid-demo">
+      <div class="grid-col active"></div>
+      <div class="grid-col active"></div>
+      <div class="grid-col active"></div>
+      <div class="grid-col"></div>
+      <div class="grid-col"></div>
+      <div class="grid-col"></div>
+      <div class="grid-col"></div>
+      <div class="grid-col"></div>
+      <div class="grid-col active"></div>
+      <div class="grid-col active"></div>
+      <div class="grid-col active"></div>
+      <div class="grid-col active"></div>
+    </div>
+    <div style="font-size:11px;color:var(--color-text-secondary);margin-bottom:1.5rem;">Exemplo: coluna de conteúdo em 3/12 + coluna de texto em 5/12 + coluna de mídia em 4/12</div>
+    <div style="font-size:13px;font-weight:500;margin-bottom:1rem;color:var(--color-text-primary);">Escala de espaçamento</div>
+    <div class="spacing-demo">
+      <div class="sp-block" style="width:24px;height:8px;"><span class="sp-label" style="font-size:9px;">4</span></div>
+      <div class="sp-block" style="width:24px;height:16px;"><span class="sp-label">8</span></div>
+      <div class="sp-block" style="width:24px;height:24px;"><span class="sp-label">12</span></div>
+      <div class="sp-block" style="width:24px;height:32px;"><span class="sp-label">16</span></div>
+      <div class="sp-block" style="width:24px;height:48px;"><span class="sp-label">24</span></div>
+      <div class="sp-block" style="width:24px;height:64px;"><span class="sp-label">32</span></div>
+      <div class="sp-block" style="width:24px;height:80px;"><span class="sp-label">40</span></div>
+      <div class="sp-block" style="width:24px;height:96px;"><span class="sp-label">48</span></div>
+    </div>
+    <div style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="padding:1rem;border:0.5px solid var(--color-border-tertiary);border-radius:8px;">
+        <div style="font-size:11px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Digital</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">Grid: 12 col · Gutter: 24px<br>Margem lateral: 24–80px<br>Breakpoints: 375 / 768 / 1280px</div>
+      </div>
+      <div style="padding:1rem;border:0.5px solid var(--color-border-tertiary);border-radius:8px;">
+        <div style="font-size:11px;font-weight:600;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Impresso</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">Grid: 8 col · Gutter: 5mm<br>Margem: 20mm · Sangria: 3mm<br>Resolução mín: 300 dpi</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 TOM DE VOZ -->
+  <section class="section" id="voz">
+    <div class="section-tag">05 — Comunicação</div>
+    <h2>Tom de Voz</h2>
+    <p class="section-desc">A GrupoPrima fala com clareza, objetividade e confiança. Toda comunicação deve reforçar os pilares da marca: agilidade, integridade e precisão.</p>
+    <div class="voice-attrs">
+      <span class="voice-attr">Confiante</span>
+      <span class="voice-attr">Objetivo</span>
+      <span class="voice-attr">Técnico sem ser frio</span>
+      <span class="voice-attr">Parceiro</span>
+      <span class="voice-attr">Nacional</span>
+    </div>
+    <div class="voice-grid" style="margin-top:1.5rem;">
+      <div class="voice-card yes">
+        <div class="voice-tag y">Escreva assim</div>
+        <p>"Sua carga entregue no prazo. Rastreamento em tempo real, 24h por dia."</p>
+        <p style="margin-top:10px;">"Conectamos sua empresa ao Brasil com eficiência e responsabilidade."</p>
+      </div>
+      <div class="voice-card no">
+        <div class="voice-tag n">Evite isso</div>
+        <p>"Somos a melhor empresa de logística do mercado! Venha nos conhecer!!!"</p>
+        <p style="margin-top:10px;">"Nossos serviços são top e super diferenciados no segmento."</p>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div style="padding:1rem;border:0.5px solid var(--color-border-tertiary);border-radius:8px;">
+        <div style="font-size:11px;color:var(--gp-green-dark);font-weight:600;margin-bottom:6px;">Frases de ação</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">Use verbos ativos: Rastreie, Solicite, Acompanhe, Conecte, Confie.</div>
+      </div>
+      <div style="padding:1rem;border:0.5px solid var(--color-border-tertiary);border-radius:8px;">
+        <div style="font-size:11px;color:var(--gp-green-dark);font-weight:600;margin-bottom:6px;">Formalidade</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">B2B: tom formal e técnico. Redes sociais: tom mais próximo, ainda profissional.</div>
+      </div>
+      <div style="padding:1rem;border:0.5px solid var(--color-border-tertiary);border-radius:8px;">
+        <div style="font-size:11px;color:var(--gp-green-dark);font-weight:600;margin-bottom:6px;">Nunca use</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;">Gírias, exageros, promessas vazias, linguagem agressiva ou tom condescendente.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ICONOGRAFIA -->
+  <section class="section" id="icones">
+    <div class="section-tag">06 — Elementos Visuais</div>
+    <h2>Iconografia</h2>
+    <p class="section-desc">Use ícones com traço (stroke) de 1.5px, estilo line — nunca preenchidos. Proporção: 24×24px para interface, 20×20px para compactos. Cor preferencial: Azul Profundo ou branco sobre fundos escuros.</p>
+    <div class="icon-grid">
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <span>Veículo</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Rastreamento</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span>Armazém</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Segurança</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Tempo real</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Dashboard</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Suporte</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>Operações</span>
+      </div>
+      <div class="icon-item">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Equipe</span>
+      </div>
+    </div>
+    <div style="margin-top:1.25rem;padding:1rem 1.25rem;background:rgba(0,55,83,0.05);border:0.5px solid rgba(0,55,83,0.1);border-radius:8px;">
+      <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.6;">Biblioteca recomendada: <strong style="color:var(--gp-blue);">Lucide Icons</strong> ou <strong style="color:var(--gp-blue);">Phosphor Icons</strong>. Nunca misturar estilos (solid + outline) em um mesmo material.</div>
+    </div>
+  </section>
+
+  <!-- 07 APLICAÇÕES -->
+  <section class="section" id="aplicacoes">
+    <div class="section-tag">07 — Aplicações</div>
+    <h2>Aplicações da Marca</h2>
+    <p class="section-desc">Exemplos de como a marca se aplica nos principais pontos de contato, garantindo consistência da identidade visual em todos os meios.</p>
+    <div class="app-grid">
+      <!-- Cartão de visita -->
+      <div class="app-card">
+        <div class="app-card-header" style="background:var(--gp-blue);">
+          <div style="text-align:right;padding:1rem;width:100%;">
+            <div style="font-size:7px;color:rgba(255,255,255,0.4);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:6px;">GRUPOPRIMA</div>
+            <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-bottom:12px;">
+              <svg viewBox="0 0 20 20" fill="none" style="width:14px;height:14px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#6BFE9C" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#fff"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+              <span style="font-size:8px;font-weight:800;color:#fff;">GRUPOPRIMA</span>
+            </div>
+            <div style="font-size:9px;color:#fff;font-weight:600;">João da Silva</div>
+            <div style="font-size:7px;color:rgba(255,255,255,0.5);margin-top:2px;">Diretor Comercial</div>
+            <div style="font-size:7px;color:var(--gp-green);margin-top:6px;">(81) 9 9999-9999</div>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <h4>Cartão de visita</h4>
+          <p>85 × 55mm · Frente escura, verso branco</p>
+        </div>
+      </div>
+
+      <!-- Email signature -->
+      <div class="app-card">
+        <div class="app-card-header" style="background:var(--gp-white-cold);padding:1rem;align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:20px;height:20px;flex-shrink:0;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+            <div><div style="font-size:9px;font-weight:800;color:#003753;">GRUPOPRIMA</div><div style="font-size:5px;letter-spacing:0.3em;color:#5C5F61;">LOGÍSTICA</div></div>
+          </div>
+          <div style="border-left:2px solid var(--gp-green);padding-left:8px;">
+            <div style="font-size:8px;font-weight:700;color:#003753;">João da Silva</div>
+            <div style="font-size:7px;color:#5C5F61;">Diretor Comercial</div>
+            <div style="font-size:7px;color:var(--gp-blue-mid);margin-top:3px;">joao@grupoprima.com.br</div>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <h4>Assinatura de e-mail</h4>
+          <p>600px largura · Fundo branco frio</p>
+        </div>
+      </div>
+
+      <!-- Frota / veículo -->
+      <div class="app-card">
+        <div class="app-card-header" style="background:var(--gp-blue);justify-content:center;align-items:center;">
+          <div style="position:relative;">
+            <svg viewBox="0 0 80 40" fill="none" style="width:100px;">
+              <rect x="0" y="10" width="70" height="25" rx="3" fill="#004d72"/>
+              <rect x="50" y="5" width="25" height="20" rx="2" fill="#004d72"/>
+              <rect x="52" y="7" width="21" height="12" rx="1" fill="rgba(107,254,156,0.3)"/>
+              <circle cx="15" cy="36" r="5" fill="#002a40"/>
+              <circle cx="55" cy="36" r="5" fill="#002a40"/>
+              <circle cx="15" cy="36" r="3" fill="#5C5F61"/>
+              <circle cx="55" cy="36" r="3" fill="#5C5F61"/>
+            </svg>
+            <div style="position:absolute;top:12px;left:4px;font-size:5px;font-weight:800;color:#6BFE9C;letter-spacing:0.05em;">GRUPOPRIMA</div>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <h4>Frota / veículos</h4>
+          <p>Lateral: logo branco sobre fundo azul</p>
+        </div>
+      </div>
+
+      <!-- Papel timbrado -->
+      <div class="app-card">
+        <div class="app-card-header" style="background:#fff;border-bottom:0.5px solid var(--gp-gray-cold);padding:0.75rem 1rem;flex-direction:column;align-items:flex-start;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:5px;margin-bottom:8px;">
+            <svg viewBox="0 0 20 20" fill="none" style="width:14px;height:14px;"><circle cx="10" cy="10" r="9" stroke="#003753" stroke-width="1.5"/><path d="M10 5 C7 5 5 7 5 10 C5 13 7 15 10 15 L10 12 C8.5 12 8 11 8 10 C8 9 8.5 8 10 8Z" fill="#003753"/><circle cx="14" cy="10" r="2.5" fill="#6BFE9C"/></svg>
+            <div style="font-size:7px;font-weight:800;color:#003753;">GRUPOPRIMA</div>
+          </div>
+          <div style="width:100%;height:2px;background:var(--gp-blue);margin-bottom:8px;border-radius:1px;"></div>
+          <div style="display:flex;flex-direction:column;gap:4px;width:100%;">
+            <div style="height:5px;background:var(--gp-gray-cold);border-radius:2px;width:90%;"></div>
+            <div style="height:5px;background:var(--gp-gray-cold);border-radius:2px;width:70%;"></div>
+            <div style="height:5px;background:var(--gp-gray-cold);border-radius:2px;width:80%;"></div>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <h4>Papel timbrado</h4>
+          <p>A4 · Cabeçalho azul + linha verde</p>
+        </div>
+      </div>
+
+      <!-- Crachá -->
+      <div class="app-card">
+        <div class="app-card-header" style="background:var(--gp-blue);justify-content:center;">
+          <div style="width:60px;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.15);border-radius:6px;padding:10px 8px;text-align:center;">
+            <div style="width:24px;height:24px;background:rgba(255,255,255,0.1);border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;"><span style="font-size:9px;color:#fff;font-weight:700;">JS</span></div>
+            <div style="font-size:6px;font-weight:700;color:#fff;margin-bottom:2px;">João Silva</div>
+            <div style="font-size:5px;color:var(--gp-green);">OPERAÇÕES</div>
+            <div style="margin-top:6px;height:12px;background:rgba(107,254,156,0.2);border-radius:2px;"></div>
+          </div>
+        </div>
+        <div class="app-card-body">
+          <h4>Crachá</h4>
+          <p>Fundo azul · Nome + cargo + QR code</p>
+        </div>
+      </div>
+
+      <!-- Uniforme -->
+      <div class="app-card">
+        <div class="app-card-header" style="background:var(--gp-blue);justify-content:center;">
+          <svg viewBox="0 0 50 60" fill="none" style="width:60px;">
+            <path d="M15 10 L5 20 L10 22 L10 55 L40 55 L40 22 L45 20 L35 10 C33 15 17 15 15 10Z" fill="#004d72"/>
+            <path d="M17 10 C18 13 32 13 33 10" stroke="#6BFE9C" stroke-width="1" fill="none"/>
+            <rect x="18" y="25" width="14" height="8" rx="1" fill="rgba(107,254,156,0.2)"/>
+            <text x="25" y="31" font-size="3" fill="#6BFE9C" text-anchor="middle" font-weight="bold">GP</text>
+          </svg>
+        </div>
+        <div class="app-card-body">
+          <h4>Uniforme</h4>
+          <p>Azul profundo · Bordado verde no peito</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 SOCIAL MEDIA -->
+  <section class="section" id="social">
+    <div class="section-tag">08 — Digital</div>
+    <h2>Redes Sociais</h2>
+    <p class="section-desc">Formatos, tamanhos e especificações técnicas para cada plataforma. Sempre use os arquivos de logo fornecidos — nunca capturas de tela ou compressões.</p>
+    <div class="social-grid">
+      <div class="social-item">
+        <div class="social-platform">Instagram</div>
+        <div class="social-formats">
+          <div class="social-format">Feed quadrado <span>1080×1080</span></div>
+          <div class="social-format">Feed retrato <span>1080×1350</span></div>
+          <div class="social-format">Stories <span>1080×1920</span></div>
+          <div class="social-format">Reels cover <span>1080×1920</span></div>
+          <div class="social-format">Perfil <span>320×320</span></div>
+        </div>
+      </div>
+      <div class="social-item">
+        <div class="social-platform">LinkedIn</div>
+        <div class="social-formats">
+          <div class="social-format">Post <span>1200×627</span></div>
+          <div class="social-format">Capa <span>1584×396</span></div>
+          <div class="social-format">Logo empresa <span>300×300</span></div>
+          <div class="social-format">Story <span>1080×1920</span></div>
+        </div>
+      </div>
+      <div class="social-item">
+        <div class="social-platform">Facebook</div>
+        <div class="social-formats">
+          <div class="social-format">Post <span>1200×630</span></div>
+          <div class="social-format">Capa <span>820×312</span></div>
+          <div class="social-format">Foto perfil <span>180×180</span></div>
+          <div class="social-format">Stories <span>1080×1920</span></div>
+        </div>
+      </div>
+      <div class="social-item">
+        <div class="social-platform">WhatsApp</div>
+        <div class="social-formats">
+          <div class="social-format">Foto perfil <span>640×640</span></div>
+          <div class="social-format">Status <span>1080×1920</span></div>
+          <div class="social-format">Link preview <span>1200×630</span></div>
+        </div>
+      </div>
+      <div class="social-item">
+        <div class="social-platform">YouTube</div>
+        <div class="social-formats">
+          <div class="social-format">Thumbnail <span>1280×720</span></div>
+          <div class="social-format">Capa canal <span>2560×1440</span></div>
+          <div class="social-format">Foto perfil <span>800×800</span></div>
+        </div>
+      </div>
+      <div class="social-item">
+        <div class="social-platform">E-mail mktg</div>
+        <div class="social-formats">
+          <div class="social-format">Header <span>600×200</span></div>
+          <div class="social-format">Banner <span>600×300</span></div>
+          <div class="social-format">Largura max <span>600px</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem 1.25rem;background:rgba(0,55,83,0.05);border-radius:8px;border:0.5px solid rgba(0,55,83,0.1);">
+      <div style="font-size:11px;font-weight:600;color:var(--gp-blue);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.1em;">Regras gerais para social</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <div style="font-size:12px;color:var(--color-text-secondary);">— Todos os posts devem usar fontes da família Neue Plak</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);">— Nunca use fontes substitutas como Arial ou Times New Roman</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);">— Manter logo sempre no canto superior direito ou inferior esquerdo</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);">— Usar apenas a paleta oficial; nenhuma cor adicional</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);">— Texto sobre imagem: sempre com fundo semitransparente azul ou verde</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 CHECKLIST -->
+  <section class="section" id="checklist">
+    <div class="section-tag">09 — Conformidade</div>
+    <h2>Checklist de Uso da Marca</h2>
+    <p class="section-desc">Antes de publicar ou entregar qualquer material da GrupoPrima, verifique todos os itens abaixo. Materiais que não atendam esses critérios não devem ser aprovados.</p>
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Logo na versão correta para o fundo utilizado
+          <span>Fundo claro → versão azul; Fundo escuro → versão branca; Fundo verde → versão azul</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Zona de proteção respeitada ao redor do logo
+          <span>Nenhum elemento deve invadir a área equivalente à altura da letra G</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Apenas cores da paleta oficial foram utilizadas
+          <span>#003753 · #6BFE9C · #E2E2E5 · #5C5F61 · #F3F3F6</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Fonte Neue Plak aplicada corretamente
+          <span>Verificar peso e variante em cada elemento tipográfico</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Tom de voz revisado — objetivo, confiante e profissional
+          <span>Sem exageros, gírias ou promessas vagas</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Tamanho mínimo do logo respeitado
+          <span>Digital: mín. 120px de largura · Impresso: mín. 30mm</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Arquivo em formato correto para a aplicação
+          <span>Print: PDF/AI/EPS com sangria · Digital: SVG ou PNG com fundo transparente</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Resolução adequada para o meio
+          <span>Impresso: mín. 300 dpi · Digital: 72–150 dpi conforme plataforma</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Ícones no estilo correto (line / stroke, nunca solid)
+          <span>Biblioteca: Lucide Icons ou Phosphor Icons, traço 1.5px</span>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"></div>
+        <div class="check-text">Material aprovado pela equipe responsável pela marca
+          <span>Qualquer dúvida sobre aplicação deve ser resolvida antes da publicação</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p><strong>GrupoPrima Logística</strong> — Manual de Marca & Aplicação · Versão 01 · Abril 2026</p>
+    <p style="margin-top:6px;">Dúvidas sobre aplicação? Consulte o responsável pela identidade visual antes de qualquer alteração.</p>
+  </div>
+
+</div>
+
+<script>
+  const navLinks = document.querySelectorAll('.nav a');
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = link.getAttribute('href').replace('#','');
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      navLinks.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+</script>
